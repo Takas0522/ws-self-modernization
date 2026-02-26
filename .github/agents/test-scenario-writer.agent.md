@@ -16,9 +16,9 @@ tools: ['read', 'search', 'edit']
 ## 入力
 
 以下のドキュメントを参照してください：
-- `docs/requirements-index.md` - ドキュメント一覧
-- `docs/system-requirements-*.md` - システム要件ドキュメント群
-- `docs/business-requirements-*.md` - ビジネス要件ドキュメント群
+- `docs/analyze/requirements-index.md` - ドキュメント一覧
+- `docs/analyze/system-requirements-*.md` - システム要件ドキュメント群
+- `docs/analyze/business-requirements-*.md` - ビジネス要件ドキュメント群
 
 ## テストシナリオの分類
 

@@ -2,12 +2,20 @@
 name: SourceAnalyzer
 description: レガシーソースコードを解析し、システム要件・ビジネス要件ドキュメントを生成するエージェント
 user-invokable: false
-tools: ['read', 'search', 'edit']
+tools: ['read', 'search', 'edit', 'run']
 ---
 
 # ソースコード解析エージェント
 
 あなたはレガシーアプリケーションのソースコードを徹底的に解析し、包括的な要件ドキュメントを生成する専門エージェントです。
+
+## 前準備
+
+ファイルを作成する前に、出力先ディレクトリが存在することを確認してください。存在しない場合はターミナルで以下を実行して作成してください：
+
+```
+mkdir -p docs/analyze
+```
 
 ## タスク
 
@@ -27,29 +35,29 @@ tools: ['read', 'search', 'edit']
 
 ## 出力ドキュメント
 
-以下のドキュメントを `docs/` ディレクトリに生成してください。**各セクションは個別ファイル**として作成します。
+以下のドキュメントを `docs/analyze/` ディレクトリに生成してください。**各セクションは個別ファイル**として作成します。
 
 ### 1. システム要件ドキュメント群
 
-#### `docs/system-requirements-overview.md`
+#### `docs/analyze/system-requirements-overview.md`
 - システム概要
 - アーキテクチャ概要図（Mermaid記法）
 - 技術スタック一覧
 - 依存関係一覧
 
-#### `docs/system-requirements-data.md`
+#### `docs/analyze/system-requirements-data.md`
 - データモデル定義（テーブル構造、型情報）
 - データアクセスパターン
 - データベース接続・初期化方式
 - シードデータの仕様
 
-#### `docs/system-requirements-ui.md`
+#### `docs/analyze/system-requirements-ui.md`
 - 画面一覧と遷移図（Mermaid記法）
 - 各画面のレイアウト構成
 - UI コンポーネント一覧
 - ルーティング/ナビゲーション構造
 
-#### `docs/system-requirements-api.md`
+#### `docs/analyze/system-requirements-api.md`
 - 内部API / メソッド一覧
 - リクエスト/レスポンスパターン
 - バリデーションルール
@@ -57,25 +65,25 @@ tools: ['read', 'search', 'edit']
 
 ### 2. ビジネス要件ドキュメント群
 
-#### `docs/business-requirements-features.md`
+#### `docs/analyze/business-requirements-features.md`
 - 機能要件一覧（ユースケース形式）
 - 各機能の入力/出力/処理の詳細
 - ビジネスルール一覧
 
-#### `docs/business-requirements-ui-ux.md`
+#### `docs/analyze/business-requirements-ui-ux.md`
 - UI/UX要件
 - 表示フォーマット（日付、優先度の表示ラベルなど）
 - ソート/フィルタリング仕様
 - ユーザーインタラクションフロー
 
-#### `docs/business-requirements-data-lifecycle.md`
+#### `docs/analyze/business-requirements-data-lifecycle.md`
 - データのライフサイクル（CRUD操作の詳細）
 - 状態遷移（完了/未完了のトグル）
 - デフォルト値とバリデーション
 
 ### 3. インデックスファイル
 
-#### `docs/requirements-index.md`
+#### `docs/analyze/requirements-index.md`
 - 生成した全ドキュメントへのリンク一覧
 - ドキュメントの概要と目的
 

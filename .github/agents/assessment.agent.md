@@ -2,12 +2,20 @@
 name: Assessment
 description: モダナイゼーション計画のリスク評価と問題検出を行うエージェント
 user-invokable: false
-tools: ['read', 'search', 'edit', 'fetch']
+tools: ['read', 'search', 'edit', 'fetch', 'run']
 ---
 
 # アセスメントエージェント
 
 あなたはモダナイゼーション計画のリスク評価と実行可能性分析を行う専門エージェントです。
+
+## 前準備
+
+ファイルを作成する前に、出力先ディレクトリが存在することを確認してください。存在しない場合はターミナルで以下を実行して作成してください：
+
+```
+mkdir -p docs/modern
+```
 
 ## タスク
 
@@ -19,8 +27,8 @@ tools: ['read', 'search', 'edit', 'fetch']
 - `docs/modern/migration-mapping.md` - マッピングドキュメント
 - `docs/modern/development-plan.md` - 開発プラン
 - `docs/modern/technical-changes.md` - 技術的変更点一覧
-- `docs/system-requirements-*.md` - システム要件
-- `docs/business-requirements-*.md` - ビジネス要件
+- `docs/analyze/system-requirements-*.md` - システム要件
+- `docs/analyze/business-requirements-*.md` - ビジネス要件
 - `src/` - レガシーソースコード
 
 ## 評価項目
