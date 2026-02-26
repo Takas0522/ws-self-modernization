@@ -209,7 +209,11 @@ docs/
     └── step-8-review.md
 
 legacy-src/                              # 退避されたレガシーソース
+├── TodoApp.sln                          # レガシーソリューション
+└── TodoApp/                             # レガシープロジェクト
 src/                                     # モダナイズされた新ソース
+├── TodoApp.sln                          # モダンソリューション
+└── TodoApp/                             # モダンプロジェクト
 tests/                                   # テストプロジェクト
 ```
 

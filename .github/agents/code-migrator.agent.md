@@ -34,8 +34,7 @@ tools: ['read', 'search', 'edit', 'run']
    ```
    mv src legacy-src
    ```
-2. 移動が完了したことを確認する
-3. ソリューションファイル `TodoApp.sln` はルートに残す（後で更新する）
+2. 移動が完了したことを確認する（`TodoApp.sln` も `legacy-src/` 内に含まれる）
 
 ### Phase 1: プロジェクト基盤構築
 
@@ -44,8 +43,8 @@ tools: ['read', 'search', 'edit', 'run']
    - 例: `dotnet new mvc -o src/TodoApp`
    - 例: `dotnet new blazorserver -o src/TodoApp`
    - 例: `dotnet new webapi -o src/TodoApp.Api` + フロントエンド
-2. ソリューションファイルを更新
-   - レガシープロジェクト参照を削除
+2. ソリューションファイルを `src/` 内に新規作成
+   - `dotnet new sln -o src` でソリューションを作成
    - 新プロジェクトへの参照を追加
 3. 必要なNuGetパッケージを追加
    - データベースアクセス用パッケージ（例: Microsoft.Data.Sqlite, Microsoft.EntityFrameworkCore.Sqlite）

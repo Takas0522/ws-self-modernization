@@ -26,7 +26,7 @@ tools: ['read', 'search', 'edit', 'run']
 - ソリューションに新しいテストプロジェクト `tests/TodoApp.Tests/` を追加
 - テストフレームワーク: **MSTest** または **NUnit** (.NET Framework 4.8 互換)
 - 必要なNuGetパッケージを追加
-- レガシープロジェクト `src/TodoApp.csproj` への参照を追加
+- レガシープロジェクト `src/TodoApp/TodoApp.csproj` への参照を追加
 
 ### 2. テストの実装
 
