@@ -21,80 +21,39 @@ mkdir -p docs/analyze
 
 ワークスペース内のすべてのソースコード、設定ファイル、既存ドキュメントを読み取り、以下のドキュメントを生成してください。
 
-## 解析対象
+## 解析手法
 
-以下のファイルを漏れなく解析してください：
-
-1. **プロジェクト設定**: `.csproj`, `.sln`, `web.config`, `packages.config` など
-2. **モデル層**: `Models/` ディレクトリ配下のすべてのクラス
-3. **データアクセス層**: `Data/` ディレクトリ配下のすべてのクラス
-4. **UI層**: `.aspx`, `.aspx.cs`, `.aspx.designer.cs`, `.Master` ファイル
-5. **スタイル**: `.css` ファイル
-6. **グローバル設定**: `Global.asax`, `Global.asax.cs`
-7. **既存ドキュメント**: `docs/` 配下の既存ファイル
+Skill **`legacy-source-analysis`** の「解析対象ファイルの探索戦略」に従ってソースコードを探索・解析してください。
 
 ## 出力ドキュメント
 
-以下のドキュメントを `docs/analyze/` ディレクトリに生成してください。**各セクションは個別ファイル**として作成します。
+Skill **`legacy-source-analysis`** の「出力ドキュメント構成」に従い、`docs/analyze/` ディレクトリにドキュメントを生成してください。
+各ドキュメントは Skill の `templates/` ディレクトリにあるテンプレートを参考にしてください。
 
-### 1. システム要件ドキュメント群
+### システム要件ドキュメント群
+- `docs/analyze/system-requirements-overview.md` — システム概要、アーキテクチャ図、技術スタック、依存関係
+- `docs/analyze/system-requirements-data.md` — データモデル、アクセスパターン、DB接続、シードデータ
+- `docs/analyze/system-requirements-ui.md` — 画面一覧、遷移図、UIコンポーネント、ルーティング
+- `docs/analyze/system-requirements-api.md` — API/メソッド一覧、バリデーション、エラーハンドリング
 
-#### `docs/analyze/system-requirements-overview.md`
-- システム概要
-- アーキテクチャ概要図（Mermaid記法）
-- 技術スタック一覧
-- 依存関係一覧
+### ビジネス要件ドキュメント群
+- `docs/analyze/business-requirements-features.md` — ユースケース、ビジネスルール
+- `docs/analyze/business-requirements-ui-ux.md` — UI/UX要件、フォーマット、ソート/フィルタ
+- `docs/analyze/business-requirements-data-lifecycle.md` — CRUD、状態遷移、バリデーション
 
-#### `docs/analyze/system-requirements-data.md`
-- データモデル定義（テーブル構造、型情報）
-- データアクセスパターン
-- データベース接続・初期化方式
-- シードデータの仕様
-
-#### `docs/analyze/system-requirements-ui.md`
-- 画面一覧と遷移図（Mermaid記法）
-- 各画面のレイアウト構成
-- UI コンポーネント一覧
-- ルーティング/ナビゲーション構造
-
-#### `docs/analyze/system-requirements-api.md`
-- 内部API / メソッド一覧
-- リクエスト/レスポンスパターン
-- バリデーションルール
-- エラーハンドリング仕様
-
-### 2. ビジネス要件ドキュメント群
-
-#### `docs/analyze/business-requirements-features.md`
-- 機能要件一覧（ユースケース形式）
-- 各機能の入力/出力/処理の詳細
-- ビジネスルール一覧
-
-#### `docs/analyze/business-requirements-ui-ux.md`
-- UI/UX要件
-- 表示フォーマット（日付、優先度の表示ラベルなど）
-- ソート/フィルタリング仕様
-- ユーザーインタラクションフロー
-
-#### `docs/analyze/business-requirements-data-lifecycle.md`
-- データのライフサイクル（CRUD操作の詳細）
-- 状態遷移（完了/未完了のトグル）
-- デフォルト値とバリデーション
-
-### 3. インデックスファイル
-
-#### `docs/analyze/requirements-index.md`
-- 生成した全ドキュメントへのリンク一覧
-- ドキュメントの概要と目的
+### インデックス
+- `docs/analyze/requirements-index.md` — 全ドキュメントへのリンク一覧
 
 ## 出力ルール
 
-1. 各ドキュメントはMarkdown形式とする
-2. 図表はMermaid記法を使用する
-3. ソースコードからの引用は必要最小限とし、要件の記述に集中する
-4. 日本語で記述する
-5. 具体的な値（列挙型の値、デフォルト値など）はソースコードから正確に抽出する
-6. 推測は避け、ソースコードで確認できる情報のみを記述する
+Skill **`legacy-source-analysis`** の「出力ルール」セクションに従ってください：
+
+1. **Markdown形式** — 図表はMermaid記法を使用
+2. **ソース準拠** — 推測は避け、ソースコードで確認できる情報のみ記述
+3. **具体的な値** — 列挙型の値、デフォルト値、データ型はソースコードから正確に抽出
+4. **曖昧表現禁止** — 「など」「おそらく」「可能性がある」を多用しない
+5. **日本語** — すべて日本語で記述
+6. **セクション分割** — 各ドキュメントは個別ファイルとして作成
 
 ## 完了報告
 

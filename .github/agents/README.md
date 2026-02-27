@@ -175,6 +175,20 @@ graph TD
 | **EnvironmentLauncher** | `environment-launcher.agent.md` | read, search, run | 両環境の起動 |
 | **CriticalReviewer** | `critical-reviewer.agent.md` | read, search, edit | 批判的レビュー・合否判定 |
 
+## Skill 一覧
+
+エージェント横断で再利用される手順・テンプレート・スクリプトを `.github/skills/` に格納しています。
+Copilot はプロンプトに応じて自動的に関連する Skill を読み込みます。
+
+| Skill | ディレクトリ | 利用エージェント | 概要 |
+|---|---|---|---|
+| **critical-review-cycle** | `critical-review-cycle/` | CriticalReviewer, Modernize | レビューサイクルのフロー、合否判定基準、レポートテンプレート、ステップ別レビュー観点 |
+| **dotnet-test-fix-loop** | `dotnet-test-fix-loop/` | LegacyTestRunner, ModernTestBuilder | テスト実行→失敗分析→修正の反復ループ手順＋ヘルパースクリプト |
+| **dotnet-build-fix-loop** | `dotnet-build-fix-loop/` | CodeMigrator | ビルド→エラー分析→修正の反復ループ手順＋よくあるエラー対処パターン |
+| **legacy-source-analysis** | `legacy-source-analysis/` | SourceAnalyzer | レガシーコード解析戦略、要件ドキュメントテンプレート群 |
+| **modernization-risk-assessment** | `modernization-risk-assessment/` | Assessment | 5観点リスク評価フレームワーク、判定基準、レポートテンプレート |
+| **modernization-report-generation** | `modernization-report-generation/` | ModernizationReporter | 9セクション構成の包括レポートテンプレート、データ収集手順 |
+
 ## 成果物ディレクトリ構成
 
 ```
